@@ -12,7 +12,7 @@
      ===================================================================== */
   var APP_CONFIG = {
     GOOGLE_CLIENT_ID: 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com',
-    TELEGRAM_BOT_USERNAME: 'YOUR_TELEGRAM_BOT_USERNAME'
+    TELEGRAM_BOT_USERNAME: 'geek_fitness_login_bot'
   };
   var AUTH_KEY = 'gfc-auth-v1';
   var KEY = 'gfc-v5';

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090B10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GeekFit">
+  <link id="manifest-link" rel="manifest">
+  <link id="apple-icon" rel="apple-touch-icon">
+  <title>Geek Fitness Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><i class="glow a"></i><i class="glow b"></i><i class="gridl"></i></div>
+
+<div class="wrap">
+  <header class="bar">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="var(--accent)"/>
+        <g fill="var(--accent-ink)">
+          <rect x="7" y="15" width="3.6" height="8" rx="1.2"/><rect x="11.6" y="12" width="4" height="14" rx="1.4"/>
+          <rect x="15.6" y="17.2" width="6.8" height="3.6" rx="1"/>
+          <rect x="22.4" y="12" width="4" height="14" rx="1.4"/><rect x="27.4" y="15" width="3.6" height="8" rx="1.2"/>
+        </g>
+      </svg>
+      <div class="bn"><b>Geek</b> Fitness<span>Center</span></div>
+    </div>
+    <div class="tools">
+      <button type="button" class="pwa-btn" id="pwa-install" aria-label="Install App">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        <span id="pwa-lbl">App</span>
+      </button>
+      <div class="seg" role="radiogroup" aria-label="Language" id="lang">
+        <label>
+          <input type="radio" name="lang" value="my" checked>
+          <span>
+            <svg class="flag" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="4" fill="#FECB00"/>
+              <rect y="4" width="18" height="4" fill="#34B233"/>
+              <rect y="8" width="18" height="4" fill="#EA2839"/>
+              <polygon points="9,1.8 10.1,5.1 13.5,5.1 10.7,7.1 11.8,10.3 9,8.3 6.2,10.3 7.3,7.1 4.5,5.1 7.9,5.1" fill="#FFF"/>
+            </svg>
+            MM
+          </span>
+        </label>
+        <label>
+          <input type="radio" name="lang" value="en">
+          <span>
+            <svg class="flag" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="12" fill="#B22234"/>
+              <path d="M0 1.85h18M0 3.7h18M0 5.54h18M0 7.38h18M0 9.23h18M0 11.08h18" stroke="#FFF" stroke-width=".92"/>
+              <rect width="7.6" height="6.46" fill="#3C3B6E"/>
+            </svg>
+            EN
+          </span>
+        </label>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Digits" id="digits">
+        <label><input type="radio" name="digits" value="latin" checked><span>123</span></label>
+        <label><input type="radio" name="digits" value="my"><span>၁၂၃</span></label>
+      </div>
+      <button type="button" class="auth-btn" id="auth-btn" aria-label="Google Sign In">
+        <svg id="auth-g-ic" class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        <img id="auth-av" class="auth-av" alt="" referrerpolicy="no-referrer" hidden>
+        <span class="auth-nm" id="auth-lbl">Sign in</span>
+      </button>
+      <button type="button" class="icon-btn" id="theme" aria-label="Toggle theme">
+        <svg id="theme-ic-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg id="theme-ic-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="intro" class="intro">
+    <div class="copy">
+      <div class="eyebrow">
+        <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        Nutrition Lab
+      </div>
+      <h1 id="hero-h1">သင့်ခန္ဓာကိုယ်ကို <em>ဒေတာနဲ့</em> နားလည်လိုက်ပါ</h1>
+      <p class="lead" id="hero-lead">မေးခွန်း 3 ဆင့်ဖြေရုံနဲ့ တစ်ရက်စာ ကယ်လိုရီ၊ အာဟာရဓာတ်၊ ရေနဲ့ စားသောက်ပုံ လမ်းညွှန်ကို ရပါမယ်။</p>
+      <ul class="points" id="hero-points"></ul>
+    </div>
+
+    <div class="card wiz" id="wiz">
+      <div class="wz-prog" id="prog" role="group" aria-label="Steps">
+        <button type="button" data-go="0" aria-label="Step 1"><i></i></button>
+        <button type="button" data-go="1" aria-label="Step 2"><i></i></button>
+        <button type="button" data-go="2" aria-label="Step 3"><i></i></button>
+      </div>
+      <div class="wz-meta">
+        <span class="wz-step" id="wz-step">STEP 1 / 3</span>
+        <span class="est">
+          <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.5 4.5 5 6.5 5 11.5a5 5 0 0 1-10 0c0-2.5 1.2-4.5 2.5-6 .5 1.5 1.5 2 2.5 2 0-3-1-5.5 0-7.5Z"/></svg>
+          <span id="est-lbl">ခန့်မှန်း</span> <b data-count id="est">–</b> kcal
+        </span>
+      </div>
+      <h2 class="wz-title" id="wz-title"></h2>
+      <p class="wz-sub" id="wz-sub"></p>
+
+      <form id="wf" autocomplete="off">
+        <div class="step" data-step="0">
+          <div class="field">
+            <span class="lab" id="sexl-wrap">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span id="sexl">ကျား / မ</span>
+            </span>
+            <div class="tiles" role="radiogroup" aria-labelledby="sexl">
+              <label class="tile">
+                <input type="radio" name="sex" value="m" checked>
+                <span class="tbox">
+                  <span class="t-ic" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5"/><path d="M19 5l-5.4 5.4M15 5h4v4"/></svg>
+                  </span>
+                  <b id="sex-m">ကျား</b>
+                </span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="sex" value="f">
+                <span class="tbox">
+                  <span class="t-ic" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>
+                  </span>
+                  <b id="sex-f">မ</b>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lab" for="age">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span id="age-lbl">အသက်</span>
+            </label>
+            <div class="stepper">
+              <button type="button" class="sb" data-act="age" data-d="-1" aria-label="Decrease age">−</button>
+              <div class="sm"><input id="age" type="number" inputmode="numeric" min="14" max="90" value="25"><span id="age-unit">နှစ်</span></div>
+              <button type="button" class="sb" data-act="age" data-d="1" aria-label="Increase age">+</button>
+            </div>
+            <input id="age-r" class="range" type="range" min="14" max="90" step="1" value="25" aria-label="Age">
+          </div>
+        </div>
+
+        <div class="step" data-step="1" hidden>
+          <div class="field">
+            <div class="fh">
+              <span class="lab">
+                <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 6l4-3 4 3M8 18l4 3 4-3"/></svg>
+                <span id="h-lbl">အရပ်</span>
+              </span>
+              <div class="seg sm" role="radiogroup" aria-label="Height unit">
+                <label><input type="radio" name="hunit" value="ft" checked><span id="hu-ft">ပေ / လက်မ</span></label>
+                <label><input type="radio" name="hunit" value="cm"><span>cm</span></label>
+              </div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="sb" data-act="h" data-d="-1" aria-label="Decrease height">−</button>
+              <div class="sm read"><b id="h-main"></b><small id="h-sub"></small></div>
+              <button type="button" class="sb" data-act="h" data-d="1" aria-label="Increase height">+</button>
+            </div>
+            <input id="h-r" class="range" type="range" min="120" max="220" step="1" value="170" aria-label="Height">
+          </div>
+          <div class="field">
+            <div class="fh">
+              <label class="lab" for="w">
+                <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8 11a4 4 0 0 1 8 0M12 11l2-2"/></svg>
+                <span id="w-lbl">ကိုယ်အလေးချိန်</span>
+              </label>
+              <div class="seg sm" role="radiogroup" aria-label="Weight unit">
+                <label><input type="radio" name="wunit" value="lb" checked><span id="wu-lb">ပေါင်</span></label>
+                <label><input type="radio" name="wunit" value="kg"><span>kg</span></label>
+              </div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="sb" data-act="w" data-d="-1" aria-label="Decrease weight">−</button>
+              <div class="sm"><input id="w" type="number" inputmode="decimal" step="any" value="132"><span id="w-unit">ပေါင်</span></div>
+              <button type="button" class="sb" data-act="w" data-d="1" aria-label="Increase weight">+</button>
+            </div>
+            <input id="w-r" class="range" type="range" min="66" max="330" step="1" value="132" aria-label="Weight">
+          </div>
+          <div><span class="chip" id="bmi-chip"></span></div>
+        </div>
+
+        <div class="step" data-step="2" hidden>
+          <div class="field">
+            <span class="lab">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span id="act-lbl">နေ့စဉ် လှုပ်ရှားမှု</span>
+            </span>
+            <div class="acts" id="acts"></div>
+          </div>
+          <div class="field">
+            <span class="lab" id="goall-wrap">
+              <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              <span id="goall">ရည်ရွယ်ချက်</span>
+            </span>
+            <div class="tiles t3" role="radiogroup" aria-labelledby="goall">
+              <label class="tile">
+                <input type="radio" name="goal" value="keep" checked>
+                <span class="tbox">
+                  <span class="t-ic" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                  </span>
+                  <b id="g-keep-t">ထိန်းမယ်</b><small id="g-keep-s">အလေးချိန် မပြောင်းဘူး</small>
+                </span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="goal" value="gain">
+                <span class="tbox">
+                  <span class="t-ic" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"/></svg>
+                  </span>
+                  <b id="g-gain-t">တိုးမယ်</b><small id="g-gain-s">ကြွက်သား ဖြည့်မယ်</small>
+                </span>
+              </label>
+              <label class="tile">
+                <input type="radio" name="goal" value="lose" id="goal-lose">
+                <span class="tbox">
+                  <span class="t-ic" aria-hidden="true">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4.5 5 6.5 5 11.5a5 5 0 0 1-10 0c0-2.5 1.2-4.5 2.5-6 .5 1.5 1.5 2 2.5 2 0-3-1-5.5 0-7.5Z"/></svg>
+                  </span>
+                  <b id="g-lose-t">ချမယ်</b><small id="g-lose-s">အဆီ လျှော့မယ်</small>
+                </span>
+              </label>
+            </div>
+            <p class="hint warn" id="lockhint" hidden>
+              <svg class="ic-sm" style="flex:none;margin-top:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="lockhint-txt">BMI 18.5 အောက် သို့မဟုတ် အသက် 18 အောက်မှာ အလေးချိန်ချတာကို မရွေးနိုင်ပါဘူး။</span>
+            </p>
+            <div class="seg full" id="pace" role="radiogroup" aria-label="Pace" hidden>
+              <label>
+                <input type="radio" name="pace" value="slow" checked>
+                <span>
+                  <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <em id="p-slow" style="font-style:normal">ဖြည်းဖြည်း (300 kcal)</em>
+                </span>
+              </label>
+              <label>
+                <input type="radio" name="pace" value="fast">
+                <span>
+                  <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+                  <em id="p-fast" style="font-style:normal">မြန်မြန် (500 kcal)</em>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="wz-nav">
+        <button type="button" class="btn ghost" id="back" hidden>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span id="back-txt">နောက်သို့</span>
+        </button>
+        <button type="button" class="btn primary" id="next">
+          <span id="next-txt">ရှေ့ဆက်မယ်</span>
+          <svg id="next-ic-arrow" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg id="next-ic-check" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" hidden></section>
+
+  <footer>
+    <p><b>GEEK FITNESS CENTER</b></p>
+    <p id="foot-note">ဒီစာမျက်နှာက ကျန်းမာရေး လမ်းညွှန်ချက်သာ ဖြစ်ပြီး ဆရာဝန်ရဲ့ ပြောကြားချက်ကို အစားမထိုးပါဘူး။</p>
+    <p class="dev-credit">Developed by <b>Hein Min Khant</b></p>
+  </footer>
+</div>
+
+<div class="modal-bg" id="pwa-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <h3>
+      <span class="modal-h-l">
+        <span class="ic-badge" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+        </span>
+        <span id="pm-title">App အဖြစ် ထည့်သွင်းနည်း</span>
+      </span>
+    </h3>
+    <p id="pm-desc">ဖုန်း Home Screen ပေါ်မှာ App တစ်ခုလို အင်တာနက်မလိုဘဲ (Offline) အသုံးပြုနိုင်ပါတယ်။</p>
+    <ol class="modal-steps" id="pm-steps">
+      <li>Browser ရဲ့ Menu (⋮ သို့မဟုတ် Share ခလုတ်) ကို နှိပ်ပါ။</li>
+      <li><b>"Add to Home Screen"</b> သို့မဟုတ် <b>"Install App"</b> ကို ရွေးပါ။</li>
+    </ol>
+    <button type="button" class="modal-close" id="pm-ok">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="pm-ok-txt">နားလည်ပါပြီ</span>
+    </button>
+  </div>
+</div>
+
+<div class="modal-bg" id="share-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+    <h3>
+      <span class="modal-h-l">
+        <span class="ic-badge" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        </span>
+        <span id="sh-title">Summary Card မျှဝေရန်</span>
+      </span>
+      <button type="button" class="modal-x" id="sh-x" aria-label="Close">
+        <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </h3>
+    <div class="sh-prev"><canvas id="sh-canvas" width="900" height="1060"></canvas></div>
+    <div class="sh-acts">
+      <button type="button" class="btn primary" id="sh-dl">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span id="sh-dl-txt">ပုံသိမ်းမယ် (PNG)</span>
+      </button>
+      <button type="button" class="btn ghost" id="sh-copy">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="sh-copy-txt">စာသားကူးမယ်</span>
+      </button>
+      <button type="button" class="btn ghost full" id="sh-native" hidden>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="sh-native-txt">App မှတစ်ဆင့် Share မယ်</span>
+      </button>
+    </div>
+    <p class="sh-msg" id="sh-msg" aria-live="polite"></p>
+  </div>
+</div>
+
+<div class="modal-bg" id="auth-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <h3>
+      <span class="modal-h-l">
+        <span class="ic-badge" aria-hidden="true">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+        </span>
+        <span id="auth-title">အကောင့်ဝင်ရန်</span>
+      </span>
+      <button type="button" class="modal-x" id="auth-x" aria-label="Close">
+        <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </h3>
+
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile">
+        <img id="auth-av-lg" class="auth-av-lg" alt="" referrerpolicy="no-referrer">
+        <div class="auth-profile-info">
+          <b id="auth-user-name"></b>
+          <small id="auth-user-email"></small>
+          <span class="auth-prov-badge" id="auth-user-prov"></span>
+        </div>
+      </div>
+      <button type="button" class="btn ghost" id="auth-signout" style="width:100%;min-height:44px">
+        <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span id="auth-signout-txt">အကောင့်မှ ထွက်မယ်</span>
+      </button>
+    </div>
+
+    <div id="auth-signed-out">
+      <p id="auth-desc">Google သို့မဟုတ် Telegram အကောင့်ဖြင့် အလွယ်တကူ Sign In ဝင်နိုင်ပါတယ်။</p>
+      <div class="auth-stack">
+        <div id="gsi-btn-wrap" class="gsi-wrap"></div>
+        <button type="button" class="social-btn google" id="google-fallback-btn" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1Z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/>
+          </svg>
+          <span>Sign in with Google</span>
+        </button>
+
+        <div id="tg-btn-wrap" class="tg-wrap"></div>
+        <button type="button" class="social-btn telegram" id="tg-fallback-btn" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          <span>Sign in with Telegram</span>
+        </button>
+      </div>
+    </div>
+    <p class="auth-status" id="auth-status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="/assets/js/app.js"></script>
+
+</body>
+</html>

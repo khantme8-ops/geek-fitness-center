@@ -179,7 +179,7 @@
 
   var I18N = {
     my: {
-      h1: 'သင့်ခန္ဓာကိုယ်ကို <em>ဒေတာနဲ့</em> နားလည်လိုက်ပါ',
+      h1: 'ခန္ဓာကိုယ်ပြောင်းလဲမှုကို <em>ခန့်မှန်းမနေဘဲ</em> တွက်ချက်လိုက်ပါ',
       lead: 'မေးခွန်း 3 ဆင့်ဖြေရုံနဲ့ တစ်ရက်စာ ကယ်လိုရီ၊ အာဟာရဓာတ်၊ ရေနဲ့ စားသောက်ပုံ လမ်းညွှန်ကို ရပါမယ်။',
       pts: [
         [IC.formula, 'သိပ္ပံနည်းကျ ဖော်မြူလာ (Mifflin-St Jeor) နဲ့ တွက်ပါတယ်'],
@@ -278,7 +278,7 @@
       authNeedSetup: 'Vercel မှာ Host လုပ်ပြီး APP_CONFIG ထဲ Google Client ID / Telegram Bot Username ထည့်သွင်းမှ အလုပ်လုပ်ပါမယ်။'
     },
     en: {
-      h1: 'Understand your body <em>with data</em>',
+      h1: 'Don’t <em>guess</em> your body transformation — calculate it',
       lead: 'Answer 3 quick steps to get your daily calories, macros, water intake, and meal guide.',
       pts: [
         [IC.formula, 'Calculated using the scientific Mifflin-St Jeor formula'],

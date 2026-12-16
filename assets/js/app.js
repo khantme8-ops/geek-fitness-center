@@ -1821,6 +1821,23 @@
     if (st) { st.classList.add('err'); setText(st, isTelegramReady() ? T().authOffline : T().authNeedSetup); }
   });
 
+  /* ---------- Premium button micro-interactions ---------- */
+  function initButtonMotion() {
+    if (REDUCED) return;
+    document.addEventListener('pointerdown', function (e) {
+      var btn = e.target.closest && e.target.closest('button');
+      if (!btn || btn.disabled || btn.matches('.gsi-material-button')) return;
+      var r = btn.getBoundingClientRect();
+      var wave = document.createElement('span');
+      wave.className = 'ripple';
+      wave.style.left = (e.clientX - r.left) + 'px';
+      wave.style.top = (e.clientY - r.top) + 'px';
+      btn.appendChild(wave);
+      window.setTimeout(function () { if (wave.parentNode) wave.parentNode.removeChild(wave); }, 650);
+    }, { passive: true });
+  }
+
+  initButtonMotion();
   loadAuth();
   load();
   applyTheme();

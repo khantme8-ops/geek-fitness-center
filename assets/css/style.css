@@ -22,7 +22,7 @@
       --g1: #FFB020; --g2: #38D6C4; --g3: #FF9F5A; --g4: #FF6B6B;
       --shadow: 0 28px 70px -30px rgba(0, 0, 0, .8);
       --f-body: "Noto Sans Myanmar", "Myanmar Text", "Padauk", system-ui, sans-serif;
-      --f-disp: "Chakra Petch", "Noto Sans Myanmar", "Myanmar Text", system-ui, sans-serif;
+      --f-disp: "Space Grotesk", "Noto Sans Myanmar", "Myanmar Text", system-ui, sans-serif;
       color-scheme: dark;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);

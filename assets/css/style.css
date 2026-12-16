@@ -55,11 +55,14 @@
     button { cursor: pointer; }
     button {
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow: hidden;
       transform: translateZ(0);
       transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .28s ease,
         border-color .22s ease, background-color .22s ease, color .22s ease, filter .22s ease;
     }
     button:not(:disabled):hover { transform: translateY(-2px); }
+    .wz-prog button:not(:disabled):hover { transform: none; }
     button:not(:disabled):active { transform: translateY(0) scale(.965); transition-duration: .08s; }
     button:focus-visible { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent); }
     button .ripple {
